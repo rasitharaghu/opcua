@@ -1,0 +1,18 @@
+services:
+  siomeformat-opcua:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYTHON_OPCUA_BRANCH: master
+    image: siomeformat-opcua:latest
+    container_name: siomeformat-opcua
+    ports:
+      - "4840:4840"
+    volumes:
+      - ./app:/workspace/app
+      - ./output:/workspace/output
+    working_dir: /workspace/app
+    tty: true
+    stdin_open: true
+    command: bash /workspace/scripts/container_help.sh

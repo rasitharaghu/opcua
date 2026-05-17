@@ -1,0 +1,32 @@
+services:
+  siome-opcua-server:
+    build: .
+    container_name: siome-opcua-server
+    ports:
+      - "4840:4840"
+    volumes:
+      - ./data:/data
+      - ./workspace:/workspace
+    command: >
+      python /app/siome5_simulated_server.py
+      --template /data/AtlasCopco-Tools.Nodeset2_ToBeWantedSample.xml
+      --host 0.0.0.0
+      --port 4840
+      --path /siome5/server/
+
+  siome-xml-exporter:
+    build: .
+    container_name: siome-xml-exporter
+    depends_on:
+      - siome-opcua-server
+    volumes:
+      - ./data:/data
+      - ./workspace:/workspace
+    command: >
+      python /app/siome5_template_merge_exporter.py
+      --endpoint opc.tcp://siome-opcua-server:4840/siome5/server/
+      --template /data/AtlasCopco-Tools.Nodeset2_ToBeWantedSample.xml
+      --output /workspace/final_reconstructed_siome5.xml
+      --start-path DeviceSet
+      --add-missing
+      --report /workspace/export_report.json

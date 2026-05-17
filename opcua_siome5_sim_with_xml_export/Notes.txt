@@ -7,3 +7,26 @@ python opcua_to_siome5_xml_exporter.py \
 python opcua_to_siome5_xml_exporter.py \
   --endpoint opc.tcp://127.0.0.1:4840/siome5/server/ \
   --output reconstructed_siome5_nodeset.xml
+
+
+se:
+
+docker compose build
+docker compose up siome-opcua-server
+
+Then export XML:
+
+docker compose exec siome-opcua-server \
+  python /app/opcua_to_siome5_xml_exporter.py \
+  --endpoint opc.tcp://localhost:4840/siome5/server/ \
+  --start-path DeviceSet \
+  --template /data/AtlasCopco-Tools.Nodeset2_ToBeWantedSample.xml \
+  --output /workspace/reconstructed_siome5_nodeset.xml
+
+
+python /app/siome5_template_merge_exporter.py \
+  --endpoint opc.tcp://localhost:4840/siome5/server/ \
+  --template /data/AtlasCopco-Tools.Nodeset2_ToBeWantedSample.xml \
+  --output /workspace/final_reconstructed_siome5.xml \
+  --start-path DeviceSet \
+  --add-missing
