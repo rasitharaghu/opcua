@@ -1,0 +1,2 @@
+# Primary dependencies. In Docker, opcua is installed manually from GitHub.
+lxml>=4.9.0
