@@ -1,0 +1,9 @@
+python opcua_to_siome5_xml_exporter.py \
+  --endpoint opc.tcp://127.0.0.1:4840/siome5/server/ \
+  --template AtlasCopco-Tools.Nodeset2_ToBeWantedSample.xml \
+  --output reconstructed_siome5_nodeset.xml
+  
+  
+python opcua_to_siome5_xml_exporter.py \
+  --endpoint opc.tcp://127.0.0.1:4840/siome5/server/ \
+  --output reconstructed_siome5_nodeset.xml
